@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Vidio AI",
+    "slug": "vidio-ai",
+    "scheme": "vidioai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#08070F"
+    },
+    "ios": { "supportsTablet": true },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#08070F"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-image-picker", { "photosPermission": "Allow Vidio AI to access photos for image-to-video creation." }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
