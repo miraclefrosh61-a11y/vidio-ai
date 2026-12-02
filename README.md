@@ -12,41 +12,50 @@ A professional React Native + Expo frontend for an AI video creation app.
 - Text and image input modes
 - Style, duration, aspect ratio, and narration controls
 - Reusable cards, chips, and gradient buttons
-- Supabase-ready environment variables
-- Android and iOS support
+- Supabase email/password authentication with secure session persistence
+- Per-user project gallery backed by Supabase and row-level security
 
 ## Requirements
 
 - Node.js 20+
 - npm
 - Expo Go or an Android/iOS simulator
+- A Supabase project
 
 ## Installation
 
 ```bash
 npm install
-npx expo start
-```
-
-Scan the QR code with Expo Go, or press `a` for Android or `i` for iOS.
-
-## Supabase configuration
-
-Copy `.env.example` to `.env`:
-
-```bash
 cp .env.example .env
 ```
 
-Only add public browser/mobile values:
+Set these **public client** values in `.env`:
 
-- `EXPO_PUBLIC_SUPABASE_URL`
-- `EXPO_PUBLIC_SUPABASE_ANON_KEY`
-- `EXPO_PUBLIC_API_URL` — URL of a secure backend, never an AI provider key
+```env
+EXPO_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY
+EXPO_PUBLIC_API_URL=
+```
 
-Never place provider API keys in `EXPO_PUBLIC_*` variables or source code.
+Then start the app:
 
-## Production backend
+```bash
+npx expo start
+```
+
+Scan the QR code with Expo Go, or press `a` for Android or `i` for iOS. Restart Expo after editing `.env`.
+
+## Supabase setup
+
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run `supabase/schema.sql`.
+3. Set the project URL and anon/publishable key in `.env`.
+4. In Supabase Auth settings, configure email confirmation and password policies as desired.
+5. Restart Expo and create an account from the Profile screen.
+
+Never put a Supabase service-role key or AI-provider key in the mobile app or any `EXPO_PUBLIC_*` variable. The public anon/publishable key is intended for clients; row-level security is essential and is enabled by the provided schema.
+
+## Production backend for video generation
 
 Before accepting real jobs, provide:
 
@@ -54,8 +63,7 @@ Before accepting real jobs, provide:
 2. Server-side provider credentials
 3. Job status and result storage
 4. Signed upload/download URLs
-5. Supabase database row-level security
-6. Rate limiting and abuse prevention
+5. Rate limiting and abuse prevention
 
 ## Available scripts
 
